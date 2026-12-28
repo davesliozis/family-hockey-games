@@ -21,7 +21,7 @@ Updated December 27, 2026. Ticket records cross-referenced with Mac Photos and f
 | 2026-04-14 | Kings at Canucks | Rogers Arena | Canucks 4–3 (OT) | Photo match pending | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS021300.HTM) |
 | 2026-05-10 | Golden Knights at Ducks | Honda Center | Ducks 4–3 | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS030244.HTM) |
 | 2026-09-26 | Ducks at Kings | Crypto.com Arena | Kings 6–2 | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20262027/GS010052.HTM) |
-| 2026-12-27 | Boston Bruins at New Jersey Devils | Prudential Center | Bruins 4–1 | Arena media matched | [Box score](https://www.nhl.com/gamecenter/bos-vs-njd/2026/12/27/2026020616/boxscore) |
+| 2026-12-27 | Bruins at Devils | Prudential Center | Bruins 4–1 | Arena media matched | [Box score](https://www.nhl.com/gamecenter/bos-vs-njd/2026/12/27/2026020616/boxscore) |
 
 Seventeen game entries include selected photos. One entry still awaits a matching arena photo. 
 
