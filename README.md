@@ -1,6 +1,6 @@
 # DMS - Family Hockey Games
 
-Updated October 17, 2026. Ticket records cross-referenced with Mac Photos and family-provided photos. 16 dates have matching arena media; one awaits a photo match. Additional phone-only media has not been checked.
+Updated December 27, 2026. Ticket records cross-referenced with Mac Photos and family-provided photos. 17 dates have matching arena media; one awaits a photo match. Additional phone-only media has not been checked.
 
 | Game date | Matchup | Venue | Result | Photo evidence | Statistics |
 |---|---|---|---|---|---|
@@ -19,10 +19,11 @@ Updated October 17, 2026. Ticket records cross-referenced with Mac Photos and fa
 | 2025-12-27 | Blackhawks at Stars | American Airlines Center | Blackhawks 4–3 (SO) | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS020596.HTM) |
 | 2026-04-09 | Hurricanes at Blackhawks | United Center | Hurricanes 7–2 | Arena media matched | [Game summary](https://www.hockey-reference.com/boxscores/202604090CHI.html) |
 | 2026-04-14 | Kings at Canucks | Rogers Arena | Canucks 4–3 (OT) | Photo match pending | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS021300.HTM) |
-| 2026-05-10 | Golden Knights at Ducks | Honda Center | Ducks 4–3 | Photo match pending | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS030244.HTM) |
-| 2026-09-26 | Ducks at Kings | Crypto.com Arena | Kings 6–2 | Photo match pending | [Game summary](https://www.nhl.com/scores/htmlreports/20262027/GS010052.HTM) |
+| 2026-05-10 | Golden Knights at Ducks | Honda Center | Ducks 4–3 | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS030244.HTM) |
+| 2026-09-26 | Ducks at Kings | Crypto.com Arena | Kings 6–2 | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20262027/GS010052.HTM) |
+| 2026-12-27 | Boston Bruins at New Jersey Devils | Prudential Center | Bruins 4–1 | Arena media matched | [Box score](https://www.nhl.com/gamecenter/bos-vs-njd/2026/12/27/2026020616/boxscore) |
 
-Sixteen game entries include selected photos. One entry still awaits a matching arena photo. 
+Seventeen game entries include selected photos. One entry still awaits a matching arena photo. 
 
 April 14, 2026: Liz Lang Production employee game.
 
