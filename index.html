@@ -48,7 +48,7 @@ function directory(id,type,counts,labels){
  button.value=name;
  button.dataset.kind=type;
  button.setAttribute('aria-pressed','false');
- button.innerHTML='<span><b>'+esc(name)+'</b><small>'+esc(labels[name]||'')+(name==='Crypto.com Arena'?' · formerly Staples Center':'')+'</small></span><em>'+n+(n===1?' game':' games')+' ↗</em>';
+ button.innerHTML='<span><b>'+esc(name)+'</b><small>'+esc(labels[name]||'')+'</small></span><em>'+n+(n===1?' game':' games')+' ↗</em>';
  button.onclick=()=>choose(name,type);
  list.append(button);
  }
