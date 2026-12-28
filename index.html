@@ -20,6 +20,7 @@ const totals=new Map();
 for(const g of games)totals.set(arena(g),(totals.get(arena(g))||0)+1);
 document.querySelector('.stats div:nth-child(2) strong').textContent=totals.size;
 const teamCities={Kings:'Los Angeles',Ducks:'Anaheim',Blackhawks:'Chicago',Avalanche:'Colorado',Rangers:'New York',Oilers:'Edmonton',Kraken:'Seattle','Golden Knights':'Vegas',Jets:'Winnipeg',Flyers:'Philadelphia','Blue Jackets':'Columbus',Sharks:'San Jose','Red Wings':'Detroit',Stars:'Dallas',Hurricanes:'Carolina',Canucks:'Vancouver',Bruins:'Boston',Devils:'New Jersey'};
+const fullTeam=name=>teamCities[name]?teamCities[name]+' '+name:name;
 const teams=g=>g.matchup.split(' at ');
 const teamTotals=new Map();
 for(const g of games)for(const team of teams(g))teamTotals.set(team,(teamTotals.get(team)||0)+1);
@@ -33,8 +34,9 @@ function choose(name='',type=''){
  if(name){document.getElementById('search').value='';document.getElementById('year').value=''}
  for(const button of document.querySelectorAll('.choices button'))button.setAttribute('aria-pressed',button.value===name&&button.dataset.kind===type);
  clearVenue.hidden=!name;
- clearVenue.textContent=name+' ×';
- clearVenue.setAttribute('aria-label','Clear '+type+' filter '+name);
+ const label=type==='team'?fullTeam(name):name;
+ clearVenue.textContent=label+' ×';
+ clearVenue.setAttribute('aria-label','Clear '+type+' filter '+label);
  render();
  if(name){clearVenue.focus({preventScroll:true});document.getElementById('games').scrollIntoView()}
  else document.getElementById('search').focus();
@@ -42,19 +44,19 @@ function choose(name='',type=''){
 clearVenue.onclick=()=>choose();
 function directory(id,type,counts,labels){
  const list=document.getElementById(id);
- const sortKey=name=>type==='team'?name:labels[name]||name;
- for(const [name,n] of [...counts].sort(([a,x],[b,y])=>y-x||sortKey(a).localeCompare(sortKey(b)))){
+ const sortKey=name=>type==='team'?fullTeam(name):labels[name]||name;
+ for(const [name,n] of [...counts].sort(([a,x],[b,y])=>(type==='team'?0:y-x)||sortKey(a).localeCompare(sortKey(b)))){
  const button=document.createElement('button');
  button.value=name;
  button.dataset.kind=type;
  button.setAttribute('aria-pressed','false');
- button.innerHTML='<span><b>'+esc(name)+'</b><small>'+esc(labels[name]||'')+'</small></span><em>'+n+(n===1?' game':' games')+' ↗</em>';
+ button.innerHTML='<span><b>'+esc(type==='team'?fullTeam(name):name)+'</b>'+(type==='team'?'':'<small>'+esc(labels[name]||'')+'</small>')+'</span><em>'+n+(n===1?' game':' games')+' ↗</em>';
  button.onclick=()=>choose(name,type);
  list.append(button);
  }
 }
 directory('places','arena',totals,cities);
 directory('clubs','team',teamTotals,teamCities);
-function render(){const query=document.getElementById('search').value.toLowerCase();const year=document.getElementById('year').value;const order=document.getElementById('sort').value;const shown=games.filter(g=>(!selected||(kind==='team'?teams(g).includes(selected):arena(g)===selected))&&(!year||g.date.startsWith(year))&&[g.matchup,g.venue,arena(g),cities[arena(g)],g.note].join(' ').toLowerCase().includes(query)).sort((a,b)=>order==='new'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));document.getElementById('count').textContent=shown.length+' of '+games.length+' games';document.getElementById('cards').innerHTML=shown.map(g=>`<article class="card"><time class="date" datetime="${g.date}">${date(g.date)}</time><h3>${esc(g.matchup)}</h3><p class="venue">${esc(g.venue)}</p><p class="evidence ${g.photoMatch?'matched':'pending'}">${g.photoMatch?'Arena media matched to this date':'Ticket record · photo match pending'}</p><p class="result">${esc(g.result)}</p><div class="meta">${g.tickets==='Unknown'?'Ticket count unknown':g.tickets+' tickets'} · ${g.purchase==='Unknown'?'Purchase date unknown':g.purchase.startsWith('Unknown')?'Received Feb 20, 2024':'Purchased '+date(g.purchase)}</div>${g.note?`<p class="note">${esc(g.note)}</p>`:''}${g.photo?`<figure class="game-photo"><img src="${esc(g.photo)}" alt="Selected photo from ${esc(g.matchup)} on ${date(g.date)}" loading="lazy"><figcaption>${esc(g.venue)} · ${date(g.date)}</figcaption></figure>`:''}<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" aria-label="Box score for ${esc(g.matchup)}, ${date(g.date)}">Box score & game summary ↗</a></article>`).join('')||'<p class="empty">No games match. Try another team, arena, or year.</p>';}
+function render(){const query=document.getElementById('search').value.toLowerCase();const year=document.getElementById('year').value;const order=document.getElementById('sort').value;const shown=games.filter(g=>(!selected||(kind==='team'?teams(g).includes(selected):arena(g)===selected))&&(!year||g.date.startsWith(year))&&[g.matchup,...teams(g).map(fullTeam),g.venue,arena(g),cities[arena(g)],g.note].join(' ').toLowerCase().includes(query)).sort((a,b)=>order==='new'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));document.getElementById('count').textContent=shown.length+' of '+games.length+' games';document.getElementById('cards').innerHTML=shown.map(g=>`<article class="card"><time class="date" datetime="${g.date}">${date(g.date)}</time><h3>${esc(g.matchup)}</h3><p class="venue">${esc(g.venue)}</p><p class="evidence ${g.photoMatch?'matched':'pending'}">${g.photoMatch?'Arena media matched to this date':'Ticket record · photo match pending'}</p><p class="result">${esc(g.result)}</p><div class="meta">${g.tickets==='Unknown'?'Ticket count unknown':g.tickets+' tickets'} · ${g.purchase==='Unknown'?'Purchase date unknown':g.purchase.startsWith('Unknown')?'Received Feb 20, 2024':'Purchased '+date(g.purchase)}</div>${g.note?`<p class="note">${esc(g.note)}</p>`:''}${g.photo?`<figure class="game-photo"><img src="${esc(g.photo)}" alt="Selected photo from ${esc(g.matchup)} on ${date(g.date)}" loading="lazy"><figcaption>${esc(g.venue)} · ${date(g.date)}</figcaption></figure>`:''}<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" aria-label="Box score for ${esc(g.matchup)}, ${date(g.date)}">Box score & game summary ↗</a></article>`).join('')||'<p class="empty">No games match. Try another team, arena, or year.</p>';}
 for(const id of ['search','year','sort'])document.getElementById(id).addEventListener('input',render);render();
 </script></body></html>
