@@ -1,6 +1,6 @@
 # DMS - Family Hockey Games
 
-Updated December 27, 2026. Ticket records cross-referenced with Mac Photos and family-provided photos. 17 dates have matching arena media; one awaits a photo match. Additional phone-only media has not been checked.
+Updated December 30, 2026. Ticket records cross-referenced with Mac Photos and family-provided photos. 18 dates have matching arena media; one awaits a photo match. Additional phone-only media has not been checked.
 
 | Game date | Matchup | Venue | Result | Photo evidence | Statistics |
 |---|---|---|---|---|---|
@@ -22,9 +22,9 @@ Updated December 27, 2026. Ticket records cross-referenced with Mac Photos and f
 | 2026-05-10 | Golden Knights at Ducks | Honda Center | Ducks 4–3 | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20252026/GS030244.HTM) |
 | 2026-09-26 | Ducks at Kings | Crypto.com Arena | Kings 6–2 | Arena media matched | [Game summary](https://www.nhl.com/scores/htmlreports/20262027/GS010052.HTM) |
 | 2026-12-27 | Bruins at Devils | Prudential Center | Bruins 4–1 | Arena media matched | [Box score](https://www.nhl.com/gamecenter/bos-vs-njd/2026/12/27/2026020616/boxscore) |
-| 2026-12-29 | Red Wings at Rangers | Madison Square Garden | Planned · 7:00 PM ET | 4 tickets · Section 109, Row 18 | Pending |
+| 2026-12-29 | Red Wings at Rangers | Madison Square Garden | Rangers 5–4 | Arena media matched | [Game summary](https://www.nhl.com/gamecenter/det-vs-nyr/2026/12/29/2026020629) |
 
-Seventeen game entries include selected photos. One entry still awaits a matching arena photo. 
+Eighteen game entries include selected photos. One entry still awaits a matching arena photo. 
 
 April 14, 2026: Liz Lang Production employee game.
 
